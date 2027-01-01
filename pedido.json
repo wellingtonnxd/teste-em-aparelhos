@@ -1,18 +1,24 @@
 {
- "id": "2027-01-01-151956",
+ "id": "2027-01-01-152119",
  "aparelhos": [
   "iphone-17",
   "iphone-se"
  ],
  "urls": [
-  "https://doutoranathalia.com.br/blog/numeracao-paginas-abnt-guia-completo/"
+  "https://200.doutoranathalia.com.br/200-prompts-c/",
+  "https://200.doutoranathalia.com.br/200-prompts-d/",
+  "https://viraartigo.doutoranathalia.com.br/"
  ],
- "roteiro": "blog-nathalia",
+ "roteiro": "venda",
  "navegadores": [
   "safari",
   "instagram"
  ],
- "liberar": [],
+ "liberar": [
+  "cdn.jsdelivr.net",
+  "cloudflarestream.com",
+  "videodelivery.net"
+ ],
  "bloquear": [],
  "sem_botao": false,
  "prova": false
