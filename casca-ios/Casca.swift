@@ -20,6 +20,7 @@ class Cena: UIResponder, UIWindowSceneDelegate {
 class Tela: UIViewController, WKUIDelegate {
   var web: WKWebView!
   let porta = UserDefaults.standard.string(forKey: "porta") ?? "8130"
+  let visita = UserDefaults.standard.string(forKey: "visita") ?? "0"
 
   override func viewDidLoad() {
     super.viewDidLoad(); view.backgroundColor = .white
@@ -43,7 +44,7 @@ class Tela: UIViewController, WKUIDelegate {
 
   // Busca um comando por vez: {"id": 1, "url": "..."} abre, {"id": 2, "js": "..."} roda e devolve o resultado em JSON.
   func proximo() {
-    var r = URLRequest(url: URL(string: "http://127.0.0.1:\(porta)/proximo")!); r.timeoutInterval = 60
+    var r = URLRequest(url: URL(string: "http://127.0.0.1:\(porta)/proximo/\(visita)")!); r.timeoutInterval = 60
     URLSession.shared.dataTask(with: r) { dados, _, _ in
       DispatchQueue.main.async {
         guard let dados = dados, let o = try? JSONSerialization.jsonObject(with: dados) as? [String: Any], let id = o["id"] as? Int else {

@@ -1,25 +1,15 @@
 {
- "id": "2027-01-01-134520",
+ "id": "2027-01-01-141127",
  "aparelhos": [
-  "iphone-17",
-  "iphone-se"
+  "iphone-17"
  ],
- "urls": [
-  "https://acompanhamento.doutoranathalia.com.br/",
-  "https://bio.doutoranathalia.com.br/",
-  "https://voecompleto.doutoranathalia.com.br/"
- ],
+ "urls": [],
  "roteiro": "base",
  "navegadores": [
-  "safari",
   "instagram"
  ],
- "liberar": [
-  "cdn.jsdelivr.net",
-  "cloudflarestream.com",
-  "videodelivery.net"
- ],
+ "liberar": [],
  "bloquear": [],
  "sem_botao": false,
- "prova": false
+ "prova": true
 }
