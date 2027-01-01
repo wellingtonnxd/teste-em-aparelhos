@@ -19,6 +19,9 @@ nohup appium --address 127.0.0.1 --port 4723 --log-level error:error > "$T/appiu
 for _ in $(seq 60); do curl -sf http://127.0.0.1:4723/status > /dev/null && break; sleep 1; done
 ARGS=(); while IFS= read -r l; do ARGS+=("$l"); done < <(node -e 'const p = require("./pedido.json"), a = p.prova ? ["--prova"] : ["--url", p.urls.join(","), "--roteiro", p.roteiro]; if (p.navegadores) a.push("--navegador", p.navegadores.join(",")); if (p.sem_botao) a.push("--sem-botao"); console.log(a.join("\n"))')
 while IFS=$'\t' read -r a U <&3; do S=$T/s-$a; mkdir -p "$S"; echo "== $a"
-  I=$SECONDS; ligar "$U" > /dev/null 2>&1; echo "$a: ligado em $((SECONDS - I)) s" | tee -a "$T/passos.log"
+  I=$SECONDS; ligar "$U" > /dev/null 2>&1; L=$((SECONDS - I))
+  # Logo depois de ligar, o iPhone ainda arruma a casa e a página demora minutos para abrir: esperar a máquina sossegar (até 5 min).
+  for _ in $(seq 30); do C=$(sysctl -n vm.loadavg 2>/dev/null | awk '{print int($2)}'); [ "${C:-0}" -lt 8 ] && break; sleep 10; done
+  echo "$a: ligado em $L s, sossegou em $((SECONDS - I)) s (carga ${C:-?})" | tee -a "$T/passos.log"
   SAIDA=$S IOS_UDID=$U IOS_INFO=$(node -p 'JSON.stringify({ id: process.argv[1], ...require("./simuladores.json")[process.argv[1]] })' "$a") node rodar.mjs --parte simulador --saida "$S" "${ARGS[@]}" 2>&1 | tee "$S/saida.txt"
   devolver "$a"; xcrun simctl shutdown "$U" 2>/dev/null || true; done 3< "$T/iphones.tsv"
