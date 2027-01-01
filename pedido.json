@@ -1,10 +1,13 @@
 {
- "id": "2027-01-01-132420",
+ "id": "2027-01-01-132428",
  "aparelhos": [
-  "iphone-17"
+  "iphone-17",
+  "iphone-se"
  ],
- "urls": [],
- "roteiro": "base",
+ "urls": [
+  "https://doutoranathalia.com.br/blog/numeracao-paginas-abnt-guia-completo/"
+ ],
+ "roteiro": "blog-nathalia",
  "navegadores": [
   "safari",
   "instagram"
@@ -12,5 +15,5 @@
  "liberar": [],
  "bloquear": [],
  "sem_botao": false,
- "prova": true
+ "prova": false
 }
