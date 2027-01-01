@@ -1,16 +1,24 @@
 {
- "id": "2027-01-01-163318",
+ "id": "2027-01-01-163328",
  "aparelhos": [
-  "iphone-17"
+  "iphone-17",
+  "iphone-se"
  ],
- "urls": [],
- "roteiro": "base",
+ "urls": [
+  "https://200.doutoranathalia.com.br/200-prompts-c/",
+  "https://200.doutoranathalia.com.br/200-prompts-d/"
+ ],
+ "roteiro": "venda",
  "navegadores": [
   "safari",
   "instagram"
  ],
- "liberar": [],
+ "liberar": [
+  "cdn.jsdelivr.net",
+  "cloudflarestream.com",
+  "videodelivery.net"
+ ],
  "bloquear": [],
  "sem_botao": false,
- "prova": true
+ "prova": false
 }
