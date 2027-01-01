@@ -1,17 +1,16 @@
 {
- "id": "2027-01-01-145400",
+ "id": "2027-01-01-150429",
  "aparelhos": [
-  "iphone-17-pro-max",
-  "iphone-16",
-  "iphone-16-plus",
-  "iphone-16e"
+  "iphone-17",
+  "iphone-se"
  ],
  "urls": [
-  "https://doutoranathalia.com.br/"
+  "https://doutoranathalia.com.br/blog/numeracao-paginas-abnt-guia-completo/"
  ],
- "roteiro": "medidas",
+ "roteiro": "blog-nathalia",
  "navegadores": [
-  "safari"
+  "safari",
+  "instagram"
  ],
  "liberar": [],
  "bloquear": [],
