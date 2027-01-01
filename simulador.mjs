@@ -31,10 +31,13 @@ async function casca(ua) {
   if (!process.env.CASCA_IOS) throw new Error("a casca do Instagram não compilou nesta máquina"); if (!instalada) { simctl("install", UDID, process.env.CASCA_IOS); instalada = true; }
   const b = await sessao(true); for (let v = 1; ; v++) { const visita = await ligar(); simctl("launch", "--terminate-running-process", UDID, "teste.casca", "-ua", ua, "-porta", String(PORTA_DA_PONTE), "-visita", String(visita)); try { await rodarJs("1", 30000); return b; } catch (e) { console.log(`casca ${v}: ${e.message}`); if (v < 3) continue; const o = process.env.SAIDA; if (o) { try { simctl("io", UDID, "screenshot", "--type=png", o + "/casca-nao-respondeu.png"); writeFileSync(o + "/casca.txt", simctl("spawn", UDID, "log", "show", "--last", "3m", "--style", "compact", "--predicate", 'process == "Casca"').toString().slice(-40000)); } catch { /* sem registro */ } } throw e; } }
 }
+// A tela é uma só: visita que estourou o tempo não pode continuar mexendo na da seguinte.
+let atual = 0;
 export async function abrir(url, { navegador = "safari", ua = "" } = {}) {
+  const minha = ++atual, viva = () => { if (minha !== atual) throw new Error("esta visita já acabou"); };
   const ehCasca = navegador === "instagram", b = ehCasca ? await casca(ua) : await sessao(false), ev = novoRegistro(), local = /^http:\/\/127\.0\.0\.1/.test(url);
   // Com "eval" para aceitar as mesmas expressões dos outros condutores (várias instruções, vale a última).
-  const js = ehCasca ? rodarJs : async (e) => b.executeScript("return (0, eval)(arguments[0])", [e]);
+  const js = async (e) => { viva(); return ehCasca ? rodarJs(e) : b.executeScript("return (0, eval)(arguments[0])", [e]); };
   if (!local) { let r = null; for (let v = 1; !r; v++) try { r = await fetch(url, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(30000) }); } catch (e) { if (v >= 4) throw new Error("a rede desta máquina não respondeu: " + String(e.message).slice(0, 80)); await dorme(8000); } if (!mesmoSite(r.url, url)) throw new Error(`redirecionou para ${new URL(r.url).hostname}`); if (r.status >= 400) throw new Error(`o servidor respondeu ${r.status}`); } else { const r = await fetch(url, { redirect: "manual" }); if (r.status >= 300) throw new Error(`o servidor respondeu ${r.status}`); }
   // Visita nova: limpa o que a anterior guardou, a partir de um arquivo leve do mesmo endereço.
   if (ehCasca) await ir(url); else { await b.url(new URL("/robots.txt", url).href); await js("try { localStorage.clear(); sessionStorage.clear(); } catch (e) {} true").catch(() => {}); await b.deleteAllCookies().catch(() => {}); await consolar(b); await b.url(url); }
