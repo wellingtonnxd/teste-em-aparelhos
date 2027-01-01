@@ -52,12 +52,12 @@ jobs:
           cat "$RUNNER_TEMP/iphones.tsv"; U=$(head -1 "$RUNNER_TEMP/iphones.tsv" | cut -f2); echo "PRIMEIRO=$U" >> "$GITHUB_ENV"
           nohup bash rodar-aparelhos.sh --aquecer > "$RUNNER_TEMP/aquecer.log" 2>&1 < /dev/null &
       - name: Instalar o Appium
-        timeout-minutes: 12
+        timeout-minutes: 25
         run: |
           exec > >(tee -a "$RUNNER_TEMP/passos.log") 2>&1; echo "== Instalar o Appium"
           npm install -g appium@3 && appium driver install xcuitest && npm install --no-save webdriverio@10
       - name: Compilar o WebDriverAgent e a casca
-        timeout-minutes: 25
+        timeout-minutes: 40
         run: |
           exec > >(tee -a "$RUNNER_TEMP/passos.log") 2>&1; echo "== Compilar o WebDriverAgent e a casca"
           W=$(find "$(npm root -g)/appium" ~/.appium -type d -name WebDriverAgent.xcodeproj -prune -print 2>/dev/null | head -1)

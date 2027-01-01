@@ -1,24 +1,19 @@
 {
- "id": "2027-01-01-152127",
+ "id": "2027-01-01-154201",
  "aparelhos": [
-  "iphone-17",
-  "iphone-se"
+  "iphone-17-pro-max",
+  "iphone-16",
+  "iphone-16-plus",
+  "iphone-16e"
  ],
  "urls": [
-  "https://kit-combo.doutoranathalia.com.br/",
-  "https://tese30d.doutoranathalia.com.br/",
-  "https://laboratorio.doutoranathalia.com.br/"
+  "https://doutoranathalia.com.br/"
  ],
- "roteiro": "venda",
+ "roteiro": "medidas",
  "navegadores": [
-  "safari",
-  "instagram"
+  "safari"
  ],
- "liberar": [
-  "cdn.jsdelivr.net",
-  "cloudflarestream.com",
-  "videodelivery.net"
- ],
+ "liberar": [],
  "bloquear": [],
  "sem_botao": false,
  "prova": false
