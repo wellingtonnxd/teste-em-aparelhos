@@ -1,0 +1,75 @@
+{
+ "boa.html": {
+  "roteiro": "venda",
+  "reprova": []
+ },
+ "curta.html": {
+  "roteiro": "venda",
+  "reprova": []
+ },
+ "aba-nova.html": {
+  "roteiro": "venda",
+  "reprova": []
+ },
+ "vaza.html": {
+  "roteiro": "base",
+  "reprova": [
+   "^cabe na largura",
+   "continua cabendo"
+  ]
+ },
+ "janela-alta.html": {
+  "roteiro": "base",
+  "reprova": [
+   "fixo sai da tela"
+  ]
+ },
+ "travada.html": {
+  "roteiro": "base",
+  "reprova": [
+   "^a página rola"
+  ]
+ },
+ "sem-botao.html": {
+  "roteiro": "venda",
+  "reprova": [
+   "há botão de compra visível"
+  ]
+ },
+ "coberta.html": {
+  "roteiro": "venda",
+  "reprova": [
+   "o roteiro foi até o fim"
+  ]
+ },
+ "botao-morto.html": {
+  "roteiro": "venda",
+  "reprova": [
+   "leva ao checkout"
+  ]
+ },
+ "erro-de-script.html": {
+  "roteiro": "base",
+  "reprova": [
+   "sem erro de script"
+  ]
+ },
+ "imagem.html": {
+  "roteiro": "base",
+  "reprova": [
+   "nenhuma imagem quebrada"
+  ]
+ },
+ "fora-do-ar": {
+  "roteiro": "base",
+  "reprova": [
+   "o roteiro foi até o fim"
+  ]
+ },
+ "redireciona": {
+  "roteiro": "base",
+  "reprova": [
+   "o roteiro foi até o fim"
+  ]
+ }
+}
