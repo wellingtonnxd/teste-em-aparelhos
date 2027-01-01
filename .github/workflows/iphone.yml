@@ -49,7 +49,8 @@ jobs:
             U=$(xcrun simctl create "$a" "com.apple.CoreSimulator.SimDeviceType.$tipo" "com.apple.CoreSimulator.SimRuntime.iOS-$ios"); printf '%s\t%s\n' "$a" "$U" >> "$RUNNER_TEMP/iphones.tsv"
             defaults write com.apple.iphonesimulator DevicePreferences -dict-add "$U" '<dict><key>ConnectHardwareKeyboard</key><false/></dict>'; done
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
-          cat "$RUNNER_TEMP/iphones.tsv"; U=$(head -1 "$RUNNER_TEMP/iphones.tsv" | cut -f2); echo "PRIMEIRO=$U" >> "$GITHUB_ENV"; xcrun simctl boot "$U"
+          cat "$RUNNER_TEMP/iphones.tsv"; U=$(head -1 "$RUNNER_TEMP/iphones.tsv" | cut -f2); echo "PRIMEIRO=$U" >> "$GITHUB_ENV"
+          nohup bash rodar-aparelhos.sh --aquecer > "$RUNNER_TEMP/aquecer.log" 2>&1 < /dev/null &
       - name: Instalar o Appium
         timeout-minutes: 12
         run: |
