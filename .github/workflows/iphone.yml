@@ -7,9 +7,6 @@ on:
     paths: [pedido.json]
 permissions:
   contents: write
-concurrency:
-  group: iphone
-  cancel-in-progress: false
 jobs:
   ler:
     runs-on: ubuntu-latest
@@ -66,7 +63,7 @@ jobs:
           xcodebuild build-for-testing -project "$W" -scheme WebDriverAgentRunner -destination "id=$PRIMEIRO" -derivedDataPath "$RUNNER_TEMP/wda" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/wda.log" 2>&1 || { tail -50 "$RUNNER_TEMP/wda.log"; exit 1; }
           echo "WDA_DERIVED_DATA=$RUNNER_TEMP/wda" >> "$GITHUB_ENV"
           A=$RUNNER_TEMP/Casca.app; mkdir -p "$A"; cp casca-ios/Info.plist "$A/"
-          xcrun -sdk iphonesimulator swiftc -parse-as-library -target arm64-apple-ios17.0-simulator -o "$A/Casca" casca-ios/Casca.swift && codesign -s - --force "$A" && echo "CASCA_IOS=$A" >> "$GITHUB_ENV"
+          xcrun -sdk iphonesimulator swiftc -parse-as-library -target arm64-apple-ios17.0-simulator -o "$A/Casca" casca-ios/Casca.swift && codesign -s - --force "$A" && echo "CASCA_IOS=$A" >> "$GITHUB_ENV" || echo "A CASCA NÃO COMPILOU: o Safari roda assim mesmo"
       - name: Tirar rastreio e pagamento do ar nesta máquina
         run: |
           exec > >(tee -a "$RUNNER_TEMP/passos.log") 2>&1; echo "== Tirar rastreio e pagamento do ar nesta máquina"
