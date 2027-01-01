@@ -1,18 +1,15 @@
 {
- "id": "2027-01-01-123240",
+ "id": "2027-01-01-123300",
  "aparelhos": [
-  "iphone-17",
-  "iphone-se"
+  "iphone-17"
  ],
- "urls": [
-  "https://doutoranathalia.com.br/"
- ],
- "roteiro": "medidas",
+ "urls": [],
+ "roteiro": "base",
  "navegadores": [
-  "instagram"
+  "safari"
  ],
  "liberar": [],
  "bloquear": [],
  "sem_botao": false,
- "prova": false
+ "prova": true
 }
