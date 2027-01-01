@@ -1,19 +1,16 @@
 {
- "id": "2027-01-01-185612",
+ "id": "2027-01-01-185615",
  "aparelhos": [
-  "iphone-17-ios27"
+  "iphone-17",
+  "iphone-se"
  ],
  "urls": [
-  "https://200.doutoranathalia.com.br/200-prompts-c/",
-  "https://200.doutoranathalia.com.br/200-prompts-d/",
-  "https://viraartigo.doutoranathalia.com.br/",
-  "https://kit-combo.doutoranathalia.com.br/",
-  "https://tese30d.doutoranathalia.com.br/",
-  "https://laboratorio.doutoranathalia.com.br/"
+  "https://acompanhamento.doutoranathalia.com.br/",
+  "https://bio.doutoranathalia.com.br/",
+  "https://voecompleto.doutoranathalia.com.br/"
  ],
- "roteiro": "venda",
+ "roteiro": "base",
  "navegadores": [
-  "safari",
   "instagram"
  ],
  "liberar": [
@@ -23,6 +20,6 @@
  ],
  "bloquear": [],
  "sem_botao": false,
- "calma": true,
+ "calma": false,
  "prova": false
 }
