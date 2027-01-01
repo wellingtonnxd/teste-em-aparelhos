@@ -1,6 +1,9 @@
 {
   "iphone-17": { "nome": "iPhone 17", "tipo": "iPhone-17", "ios": "26.5", "maquina": "macos-26", "ident": "iPhone18,3", "px": "1206x2622" },
   "iphone-17-pro-max": { "nome": "iPhone 17 Pro Max", "tipo": "iPhone-17-Pro-Max", "ios": "26.5", "maquina": "macos-26", "ident": "iPhone18,2", "px": "1320x2868" },
+  "iphone-16": { "nome": "iPhone 16", "tipo": "iPhone-16", "ios": "26.5", "maquina": "macos-26", "ident": "iPhone17,3", "px": "1179x2556" },
+  "iphone-16-plus": { "nome": "iPhone 16 Plus", "tipo": "iPhone-16-Plus", "ios": "26.5", "maquina": "macos-26", "ident": "iPhone17,4", "px": "1290x2796" },
+  "iphone-16e": { "nome": "iPhone 16e", "tipo": "iPhone-16e", "ios": "26.5", "maquina": "macos-26", "ident": "iPhone17,5", "px": "1170x2532" },
   "iphone-se": { "nome": "iPhone SE (3a geracao)", "tipo": "iPhone-SE-3rd-generation", "ios": "26.5", "maquina": "macos-26", "ident": "iPhone14,6", "px": "750x1334" },
   "iphone-17-ios27": { "nome": "iPhone 17", "tipo": "iPhone-17", "ios": "27.2", "maquina": "xcode-27", "xcode": "27.2", "ident": "iPhone18,3", "px": "1206x2622" }
 }
