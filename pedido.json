@@ -1,24 +1,16 @@
 {
- "id": "2027-01-01-163341",
+ "id": "2027-01-01-163352",
  "aparelhos": [
-  "iphone-17",
-  "iphone-se"
+  "iphone-17"
  ],
  "urls": [
-  "https://kit-combo.doutoranathalia.com.br/",
-  "https://tese30d.doutoranathalia.com.br/",
-  "https://laboratorio.doutoranathalia.com.br/"
+  "https://doutoranathalia.com.br/blog/numeracao-paginas-abnt-guia-completo/"
  ],
- "roteiro": "venda",
+ "roteiro": "blog-nathalia",
  "navegadores": [
-  "safari",
-  "instagram"
+  "safari"
  ],
- "liberar": [
-  "cdn.jsdelivr.net",
-  "cloudflarestream.com",
-  "videodelivery.net"
- ],
+ "liberar": [],
  "bloquear": [],
  "sem_botao": false,
  "prova": false
