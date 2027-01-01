@@ -1,18 +1,16 @@
 {
- "id": "2027-01-01-130121",
+ "id": "2027-01-01-132420",
  "aparelhos": [
-  "iphone-17",
-  "iphone-se"
+  "iphone-17"
  ],
- "urls": [
-  "https://example.com/"
- ],
- "roteiro": "diagnostico-toque",
+ "urls": [],
+ "roteiro": "base",
  "navegadores": [
-  "safari"
+  "safari",
+  "instagram"
  ],
  "liberar": [],
  "bloquear": [],
  "sem_botao": false,
- "prova": false
+ "prova": true
 }

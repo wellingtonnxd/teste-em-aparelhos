@@ -40,7 +40,8 @@
   "roteiro": "venda",
   "reprova": [
    "o roteiro foi até o fim"
-  ]
+  ],
+  "motivo": "cairia em"
  },
  "botao-morto.html": {
   "roteiro": "venda",
@@ -64,12 +65,14 @@
   "roteiro": "base",
   "reprova": [
    "o roteiro foi até o fim"
-  ]
+  ],
+  "motivo": "respondeu 404"
  },
  "redireciona": {
   "roteiro": "base",
   "reprova": [
    "o roteiro foi até o fim"
-  ]
+  ],
+  "motivo": "redirecionou|respondeu 30"
  }
 }
