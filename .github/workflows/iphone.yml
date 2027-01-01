@@ -1,4 +1,5 @@
 # Abre as páginas do pedido.json no Safari de verdade, no simulador do iPhone, e devolve fotos e medidas no ramo resultado/<id>/<aparelho>.
+# Aparelhos da mesma máquina rodam em sequência nela: máquina da Apple é disputada, e preparar cada uma leva uns 15 minutos.
 name: iphone
 on:
   push:
@@ -13,76 +14,71 @@ jobs:
   ler:
     runs-on: ubuntu-latest
     outputs:
-      aparelhos: ${{ steps.p.outputs.aparelhos }}
-      id: ${{ steps.p.outputs.id }}
+      maquinas: ${{ steps.p.outputs.maquinas }}
     steps:
       - uses: actions/checkout@v7
       - id: p
         run: |
           node -e '
-            const p = JSON.parse(require("fs").readFileSync("pedido.json", "utf8")), t = JSON.parse(require("fs").readFileSync("simuladores.json", "utf8"));
-            if (!/^[\w-]{4,40}$/.test(p.id)) throw new Error("id ruim"); const l = p.aparelhos.map((x) => { if (!t[x]) throw new Error("aparelho " + x); return { id: x, ...t[x] }; });
-            console.log("id=" + p.id); console.log("aparelhos=" + JSON.stringify(l));' >> "$GITHUB_OUTPUT"
+            const p = JSON.parse(require("fs").readFileSync("pedido.json", "utf8")), t = JSON.parse(require("fs").readFileSync("simuladores.json", "utf8")), g = {};
+            if (!/^[\w-]{4,40}$/.test(p.id)) throw new Error("id ruim");
+            for (const a of p.aparelhos) { const x = t[a]; if (!x) throw new Error("aparelho " + a); (g[x.maquina + " " + (x.xcode || "")] ||= { maquina: x.maquina, xcode: x.xcode || "", lista: [] }).lista.push({ id: a, tipo: x.tipo, ios: x.ios }); }
+            console.log("maquinas=" + JSON.stringify(Object.values(g).map((x) => ({ ...x, nome: x.lista.map((y) => y.id).join("+") }))));' >> "$GITHUB_OUTPUT"
   iphone:
     needs: ler
     strategy:
       fail-fast: false
       matrix:
-        a: ${{ fromJSON(needs.ler.outputs.aparelhos) }}
-    name: ${{ matrix.a.id }}
-    runs-on: ${{ matrix.a.maquina }}
-    timeout-minutes: 75
+        m: ${{ fromJSON(needs.ler.outputs.maquinas) }}
+    name: ${{ matrix.m.nome }}
+    runs-on: ${{ matrix.m.maquina }}
+    timeout-minutes: 170
     env:
-      IOS_INFO: ${{ toJSON(matrix.a) }}
+      LISTA: ${{ toJSON(matrix.m.lista) }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
       - name: Escolher o Xcode
-        if: matrix.a.xcode
-        run: sudo xcode-select -s "/Applications/Xcode_${{ matrix.a.xcode }}.app" && xcodebuild -version
-      - name: Ligar o iPhone
+        if: matrix.m.xcode
+        run: sudo xcode-select -s "/Applications/Xcode_${{ matrix.m.xcode }}.app" && xcodebuild -version
+      - name: Criar os iPhones
         timeout-minutes: 15
         run: |
-          exec > >(tee -a "$RUNNER_TEMP/passos.txt") 2>&1; echo "== Ligar o iPhone"
-          RT=com.apple.CoreSimulator.SimRuntime.iOS-$(tr . - <<<"${{ matrix.a.ios }}")
+          exec > >(tee -a "$RUNNER_TEMP/passos.log") 2>&1; echo "== Criar os iPhones"
           xcrun simctl list runtimes | grep iOS
-          U=$(xcrun simctl create teste "com.apple.CoreSimulator.SimDeviceType.${{ matrix.a.tipo }}" "$RT")
+          node -e 'for (const a of JSON.parse(process.env.LISTA)) console.log([a.id, a.tipo, a.ios.replace(/\./g, "-")].join("\t"))' | while IFS=$'\t' read -r a tipo ios; do
+            U=$(xcrun simctl create "$a" "com.apple.CoreSimulator.SimDeviceType.$tipo" "com.apple.CoreSimulator.SimRuntime.iOS-$ios"); printf '%s\t%s\n' "$a" "$U" >> "$RUNNER_TEMP/iphones.tsv"
+            defaults write com.apple.iphonesimulator DevicePreferences -dict-add "$U" '<dict><key>ConnectHardwareKeyboard</key><false/></dict>'; done
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
-          defaults write com.apple.iphonesimulator DevicePreferences -dict-add "$U" '<dict><key>ConnectHardwareKeyboard</key><false/></dict>'
-          xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b; echo "IOS_UDID=$U" >> "$GITHUB_ENV"
+          cat "$RUNNER_TEMP/iphones.tsv"; U=$(head -1 "$RUNNER_TEMP/iphones.tsv" | cut -f2); echo "PRIMEIRO=$U" >> "$GITHUB_ENV"; xcrun simctl boot "$U"
       - name: Instalar o Appium
         timeout-minutes: 12
         run: |
-          exec > >(tee -a "$RUNNER_TEMP/passos.txt") 2>&1; echo "== Instalar o Appium"
+          exec > >(tee -a "$RUNNER_TEMP/passos.log") 2>&1; echo "== Instalar o Appium"
           npm install -g appium@3 && appium driver install xcuitest && npm install --no-save webdriverio@10
       - name: Compilar o WebDriverAgent e a casca
-        timeout-minutes: 20
+        timeout-minutes: 25
         run: |
-          exec > >(tee -a "$RUNNER_TEMP/passos.txt") 2>&1; echo "== Compilar o WebDriverAgent e a casca"
+          exec > >(tee -a "$RUNNER_TEMP/passos.log") 2>&1; echo "== Compilar o WebDriverAgent e a casca"
           W=$(find "$(npm root -g)/appium" ~/.appium -type d -name WebDriverAgent.xcodeproj -prune -print 2>/dev/null | head -1)
-          xcodebuild build-for-testing -project "$W" -scheme WebDriverAgentRunner -destination "id=$IOS_UDID" -derivedDataPath "$RUNNER_TEMP/wda" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/wda.log" 2>&1 || { tail -50 "$RUNNER_TEMP/wda.log"; exit 1; }
+          xcodebuild build-for-testing -project "$W" -scheme WebDriverAgentRunner -destination "id=$PRIMEIRO" -derivedDataPath "$RUNNER_TEMP/wda" CODE_SIGNING_ALLOWED=NO > "$RUNNER_TEMP/wda.log" 2>&1 || { tail -50 "$RUNNER_TEMP/wda.log"; exit 1; }
           echo "WDA_DERIVED_DATA=$RUNNER_TEMP/wda" >> "$GITHUB_ENV"
           A=$RUNNER_TEMP/Casca.app; mkdir -p "$A"; cp casca-ios/Info.plist "$A/"
           xcrun -sdk iphonesimulator swiftc -parse-as-library -target arm64-apple-ios17.0-simulator -o "$A/Casca" casca-ios/Casca.swift && codesign -s - --force "$A" && echo "CASCA_IOS=$A" >> "$GITHUB_ENV"
       - name: Tirar rastreio e pagamento do ar nesta máquina
         run: |
-          exec > >(tee -a "$RUNNER_TEMP/passos.txt") 2>&1; echo "== Tirar rastreio e pagamento do ar nesta máquina"
+          exec > >(tee -a "$RUNNER_TEMP/passos.log") 2>&1; echo "== Tirar rastreio e pagamento do ar nesta máquina"
           node bloquear.mjs | sudo tee -a /etc/hosts > /dev/null
           sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder; sleep 3; node bloquear.mjs --conferir
       - name: Rodar
-        timeout-minutes: 45
-        run: |
-          nohup appium --address 127.0.0.1 --port 4723 --log-level error:error > "$RUNNER_TEMP/appium.log" 2>&1 &
-          for _ in $(seq 60); do curl -sf http://127.0.0.1:4723/status > /dev/null && break; sleep 1; done
-          mkdir -p saida; ARGS=$(node -e 'const p=JSON.parse(require("fs").readFileSync("pedido.json","utf8")); const a=p.prova?["--prova"]:["--url",p.urls.join(","),"--roteiro",p.roteiro]; if(p.navegadores) a.push("--navegador",p.navegadores.join(",")); if(p.sem_botao) a.push("--sem-botao"); console.log(a.join("\n"))')
-          IFS=$'\n'; node rodar.mjs --parte simulador --saida saida $ARGS 2>&1 | tee saida/saida.txt
-      - name: Devolver o resultado
+        timeout-minutes: 110
+        env:
+          TOKEN: ${{ github.token }}
+        run: bash rodar-aparelhos.sh
+      - name: Devolver o que faltou
         if: always()
-        run: |
-          mkdir -p saida; tail -c 60000 "$RUNNER_TEMP/appium.log" > saida/appium.txt 2>/dev/null || true
-          tail -c 60000 "$RUNNER_TEMP/passos.txt" > saida/passos.txt 2>/dev/null || true
-          for f in saida/*.png; do [ -f "$f" ] && sips -Z 1400 "$f" > /dev/null; done
-          cd saida; git init -q -b r; git config user.name teste-em-aparelhos; git config user.email teste-em-aparelhos@users.noreply.github.com; git add -A .; git commit -qm "resultado ${{ needs.ler.outputs.id }} ${{ matrix.a.id }}"
-          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "r:refs/heads/resultado/${{ needs.ler.outputs.id }}/${{ matrix.a.id }}"
+        env:
+          TOKEN: ${{ github.token }}
+        run: bash rodar-aparelhos.sh --sobras
