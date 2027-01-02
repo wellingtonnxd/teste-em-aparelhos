@@ -1,27 +1,19 @@
 {
- "id": "2027-01-01-224943",
+ "id": "2027-01-01-230914",
  "aparelhos": [
   "iphone-se",
   "iphone-17"
  ],
  "urls": [
-  "https://tese30d.doutoranathalia.com.br/",
-  "https://artigo7d.doutoranathalia.com.br/",
-  "https://projeto3d.doutoranathalia.com.br/",
-  "https://disserta15d.doutoranathalia.com.br/"
+  "https://0741d386.site-principal-nathalia.pages.dev/blog/numeracao-paginas-abnt-guia-completo/"
  ],
- "roteiro": "venda",
+ "roteiro": "blog-nathalia",
  "navegadores": [
-  "safari",
-  "instagram"
+  "safari"
  ],
- "liberar": [
-  "cdn.jsdelivr.net",
-  "cloudflarestream.com",
-  "videodelivery.net"
- ],
+ "liberar": [],
  "bloquear": [],
  "sem_botao": false,
- "calma": true,
+ "calma": false,
  "prova": false
 }
